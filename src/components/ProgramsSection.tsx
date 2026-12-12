@@ -53,7 +53,7 @@ export function ProgramsSection({
   };
 
   return (
-    <section id="programs" className="relative bg-[#070709] py-20 sm:py-28">
+    <section id="programs" className="relative bg-[#070709] py-12 sm:py-24">
       <div className="relative mx-auto max-w-7xl px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -71,7 +71,7 @@ export function ProgramsSection({
         </motion.div>
 
         <div
-          className="mt-8 inline-flex max-w-full flex-wrap gap-1.5 rounded-2xl border border-zinc-800 bg-[#121318] p-1.5 shadow-xl"
+          className="no-scrollbar mt-6 flex w-full flex-nowrap gap-1.5 overflow-x-auto rounded-2xl border border-zinc-800 bg-[#121318] p-1.5 shadow-xl sm:mt-8 sm:inline-flex sm:w-auto sm:flex-wrap"
           role="tablist"
           aria-label={t.programsTitle}
         >
@@ -154,14 +154,16 @@ export function ProgramsSection({
                       ))}
                     </ul>
                     <p className="mt-4 text-sm font-bold text-[#F59E0B]">{t.enquirePricing}</p>
-                    <div className="mt-auto flex flex-wrap gap-2.5 pt-5">
+                    <div className="mt-auto grid grid-cols-2 gap-2 pt-5 sm:flex sm:flex-wrap sm:gap-2.5">
                       <InteractiveActionButton
                         lang={lang}
                         purpose={t.ttViewDetailPurpose}
                         benefit={t.ttViewDetailBenefit}
                         align="left"
+                        hideMobileInfo
+                        wrapperClassName="w-full sm:w-auto"
                         onClick={() => onViewDetail(p.id)}
-                        className="press rounded-full border border-zinc-700 bg-[#1A1C24] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:border-zinc-500"
+                        className="press flex w-full items-center justify-center whitespace-nowrap rounded-full border border-zinc-700 bg-[#1A1C24] px-3 py-2.5 text-xs font-bold text-white transition-colors hover:border-zinc-500 sm:px-4 sm:text-sm"
                       >
                         {t.view}
                       </InteractiveActionButton>
@@ -171,9 +173,11 @@ export function ProgramsSection({
                         purpose={t.ttAddProgramPurpose}
                         benefit={t.ttAddProgramBenefit}
                         align="right"
+                        hideMobileInfo
+                        wrapperClassName="w-full sm:w-auto"
                         ariaPressed={isSelected}
                         onClick={() => onToggleProgram(p.id)}
-                        className={`press rounded-full px-4 py-2.5 text-sm font-extrabold transition-all ${
+                        className={`press flex w-full items-center justify-center whitespace-nowrap rounded-full px-3 py-2.5 text-xs font-extrabold transition-all sm:px-4 sm:text-sm ${
                           isSelected
                             ? "bg-white text-[#070709]"
                             : "bg-[#E11D48] text-white shadow-md shadow-rose-600/20 hover:bg-[#BE123C]"

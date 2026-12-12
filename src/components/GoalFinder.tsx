@@ -34,7 +34,7 @@ export function GoalFinder({
   onAddRecommended,
 }: GoalFinderProps) {
   return (
-    <section className="bg-[#070709] py-20 sm:py-28">
+    <section className="bg-[#070709] py-12 sm:py-24">
       <div className="mx-auto max-w-7xl px-4">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -134,8 +134,10 @@ export function GoalFinder({
               purpose={t.ttAddRecPurpose}
               benefit={t.ttAddRecBenefit}
               align="left"
+              hideMobileInfo
+              wrapperClassName="w-full sm:w-auto"
               onClick={onAddRecommended}
-              className="press rounded-full bg-[#E11D48] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-rose-600/20 transition-colors hover:bg-[#BE123C]"
+              className="press flex w-full items-center justify-center rounded-full bg-[#E11D48] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-rose-600/20 transition-colors hover:bg-[#BE123C] sm:w-auto"
             >
               {t.addRec}
             </InteractiveActionButton>

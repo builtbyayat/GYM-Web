@@ -198,7 +198,7 @@ export function EnquiryDrawer({
                 </InteractiveActionButton>
               </form>
 
-              <div className="mt-4 rounded-xl border border-zinc-800 bg-[#070709] p-3.5 text-xs leading-relaxed text-zinc-300 [overflow-wrap:anywhere]">
+              <div className="mt-4 whitespace-pre-line rounded-xl border border-zinc-800 bg-[#070709] p-3.5 text-xs leading-relaxed text-zinc-300 [overflow-wrap:anywhere]">
                 {enquiryMessage}
               </div>
               {!waDigits && <p className="mt-2 text-xs font-medium text-[#F59E0B]">{t.waEmpty}</p>}
@@ -209,6 +209,7 @@ export function EnquiryDrawer({
                   purpose={t.ttCopyMsgPurpose}
                   benefit={t.ttCopyMsgBenefit}
                   align="left"
+                  hideMobileInfo
                   onClick={() => onCopyMessage(enquiryMessage)}
                   className="rounded-full border border-zinc-700 bg-[#1A1C24] px-4 py-2 text-sm font-bold text-white hover:border-zinc-500"
                 >
@@ -220,6 +221,7 @@ export function EnquiryDrawer({
                     purpose={t.ttSendWaPurpose}
                     benefit={t.ttSendWaBenefit}
                     align="center"
+                    hideMobileInfo
                     href={waUrl(enquiryMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -234,6 +236,7 @@ export function EnquiryDrawer({
                   purpose={t.ttClearAllPurpose}
                   benefit={t.ttClearAllBenefit}
                   align="right"
+                  hideMobileInfo
                   onClick={onClearAll}
                   className="rounded-full border border-zinc-700 bg-[#1A1C24] px-4 py-2 text-sm font-bold text-zinc-300 hover:border-zinc-500"
                 >

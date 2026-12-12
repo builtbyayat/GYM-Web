@@ -166,19 +166,42 @@ export default function App() {
   const waDigits = extractDigits(settings.whatsapp);
 
   const mainMessage = useMemo(() => {
-    const names =
-      selected.map((id) => getProgramCopy(id, lang).title).join(", ") || "General enquiry";
-    const goalText = enquiry.goal ? goalLabelMap[enquiry.goal] : "—";
-    const timeText = enquiry.time ? timeLabelMap[enquiry.time] : "—";
-    const nameText = enquiry.name.trim() || "—";
-    const phoneText = enquiry.phone.trim() || "—";
-    const msgText =
-      enquiry.message.trim() ||
-      (lang === "hi" ? "Kripya plans aur timing ki details share karein." : "Please share details.");
+    const programNames = selected.map((id) => getProgramCopy(id, lang).title).join(", ");
+    const goalText = enquiry.goal ? goalLabelMap[enquiry.goal] : "";
+    const timeText = enquiry.time ? timeLabelMap[enquiry.time] : "";
+    const nameText = enquiry.name.trim();
+    const phoneText = enquiry.phone.trim();
+    const noteText = enquiry.message.trim();
 
-    return lang === "hi"
-      ? `Hi ${brandName}! Main interested hoon: ${names}. Mera goal: ${goalText}. Preferred time: ${timeText}. Naam: ${nameText}. Phone: ${phoneText}. Message: ${msgText}`
-      : `Hi ${brandName}! I'm interested in: ${names}. My goal: ${goalText}. Preferred time: ${timeText}. Name: ${nameText}. Phone: ${phoneText}. Message: ${msgText}`;
+    if (lang === "hi") {
+      const lines = [
+        `Hello ${brandName} Team,`,
+        `Mujhe aapke gym join karne ke baare me jaankari chahiye.`,
+        "",
+      ];
+      if (nameText) lines.push(`*Naam:* ${nameText}`);
+      if (phoneText) lines.push(`*Phone:* ${phoneText}`);
+      if (goalText) lines.push(`*Goal:* ${goalText}`);
+      if (programNames) lines.push(`*Programs:* ${programNames}`);
+      if (timeText) lines.push(`*Preferred Time:* ${timeText}`);
+      if (noteText) lines.push(`*Message:* ${noteText}`);
+      lines.push("", "Kripya membership plans aur free trial ki details share karein.");
+      return lines.join("\n");
+    }
+
+    const lines = [
+      `Hello ${brandName} Team,`,
+      `I would like to enquire about joining your gym.`,
+      "",
+    ];
+    if (nameText) lines.push(`*Name:* ${nameText}`);
+    if (phoneText) lines.push(`*Phone:* ${phoneText}`);
+    if (goalText) lines.push(`*Fitness Goal:* ${goalText}`);
+    if (programNames) lines.push(`*Programs:* ${programNames}`);
+    if (timeText) lines.push(`*Preferred Time:* ${timeText}`);
+    if (noteText) lines.push(`*Note:* ${noteText}`);
+    lines.push("", "Please share membership plans and free trial details.");
+    return lines.join("\n");
   }, [brandName, enquiry, lang, selected, goalLabelMap, timeLabelMap]);
 
   const showToast = (key: TranslationKey) => {
@@ -248,10 +271,15 @@ export default function App() {
     setSettingsMsgKey(null);
     setSettingsIsError(false);
     try {
+      const locationUnchanged =
+        draftSettings.address.trim() === settings.address.trim() &&
+        draftSettings.mapLink.trim() === settings.mapLink.trim();
       let coords =
         parseCoordinates(draftSettings.mapLink) ||
         parseCoordinates(draftSettings.address) ||
-        (typeof draftSettings.lat === "number" && typeof draftSettings.lng === "number"
+        (locationUnchanged &&
+        typeof draftSettings.lat === "number" &&
+        typeof draftSettings.lng === "number"
           ? { lat: draftSettings.lat, lng: draftSettings.lng }
           : null);
       if (!coords && draftSettings.address.trim()) {

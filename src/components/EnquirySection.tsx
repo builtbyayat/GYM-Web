@@ -44,7 +44,7 @@ export function EnquirySection({
   const directionsUrl = buildDirectionsUrl(settings);
 
   return (
-    <section id="visit" className="bg-[#070709] pb-20 sm:pb-28">
+    <section id="visit" className="bg-[#070709] pb-12 sm:pb-24">
       <div className="mx-auto max-w-7xl px-4">
         <div className="grid gap-6 lg:grid-cols-5">
           <form
@@ -142,6 +142,7 @@ export function EnquirySection({
                 benefit={t.ttSendEnquiryBenefit}
                 type="submit"
                 fullWidth
+                hideMobileInfo
                 align="center"
                 className="press rounded-full bg-[#E11D48] py-3.5 text-sm font-extrabold text-white shadow-lg shadow-rose-600/20 transition-colors hover:bg-[#BE123C]"
               >
@@ -152,13 +153,14 @@ export function EnquirySection({
             {enquiryReady && (
               <div className="mt-5 rounded-2xl border border-zinc-700 bg-[#070709] p-4">
                 <p className="font-bold text-[#F59E0B]">{t.enquiryReady}</p>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-300 [overflow-wrap:anywhere]">{mainMessage}</p>
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-zinc-300 [overflow-wrap:anywhere]">{mainMessage}</p>
                 <div className="mt-3.5 flex flex-wrap gap-2.5">
                   <InteractiveActionButton
                     lang={lang}
                     purpose={t.ttCopyMsgPurpose}
                     benefit={t.ttCopyMsgBenefit}
                     align="left"
+                    hideMobileInfo
                     onClick={() => onCopyText(mainMessage)}
                     className="rounded-full border border-zinc-700 bg-[#1A1C24] px-4 py-2 text-sm font-bold text-white hover:border-zinc-500"
                   >
@@ -171,6 +173,7 @@ export function EnquirySection({
                       purpose={t.ttSendWaPurpose}
                       benefit={t.ttSendWaBenefit}
                       align="center"
+                      hideMobileInfo
                       href={waUrl(mainMessage)}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -215,12 +218,14 @@ export function EnquirySection({
             )}
             {loadErrorKey && <p className="mt-2 text-xs text-amber-300">{t[loadErrorKey]}</p>}
 
-            <div className="mt-6 flex flex-wrap gap-2.5">
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
               <InteractiveActionButton
                 lang={lang}
                 purpose={t.ttDirectionsPurpose}
                 benefit={t.ttDirectionsBenefit}
                 align="left"
+                hideMobileInfo
+                wrapperClassName="w-full sm:w-auto"
                 href={directionsUrl}
                 target={directionsUrl ? "_blank" : undefined}
                 rel={directionsUrl ? "noopener noreferrer" : undefined}
@@ -228,13 +233,13 @@ export function EnquirySection({
                 onClick={(e) => {
                   if (!directionsUrl) e.preventDefault();
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-bold ${
+                className={`flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2.5 text-xs font-bold sm:px-4 sm:text-sm ${
                   directionsUrl
                     ? "bg-white text-[#070709] shadow-md hover:bg-zinc-200"
                     : "cursor-not-allowed border border-zinc-800 bg-[#1A1C24] text-zinc-500"
                 }`}
               >
-                <MapPin className="h-4 w-4" aria-hidden="true" />
+                <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
                 <span>{t.getDirections}</span>
               </InteractiveActionButton>
 
@@ -243,8 +248,10 @@ export function EnquirySection({
                 purpose={t.ttEditBusinessPurpose}
                 benefit={t.ttEditBusinessBenefit}
                 align="right"
+                hideMobileInfo
+                wrapperClassName="w-full sm:w-auto"
                 onClick={onOpenSettings}
-                className="rounded-full border border-zinc-700 bg-[#1A1C24] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:border-[#E11D48]"
+                className="flex w-full items-center justify-center whitespace-nowrap rounded-full border border-zinc-700 bg-[#1A1C24] px-3.5 py-2.5 text-xs font-bold text-white transition-colors hover:border-[#E11D48] sm:px-4 sm:text-sm"
               >
                 {t.editBusiness}
               </InteractiveActionButton>

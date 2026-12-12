@@ -27,7 +27,7 @@ export function ReviewsSection({
   onSubmitReview,
 }: ReviewsSectionProps) {
   return (
-    <section id="reviews" className="bg-[#070709] pb-20 sm:pb-28">
+    <section id="reviews" className="bg-[#070709] pb-12 sm:pb-24">
       <div className="mx-auto max-w-7xl px-4">
         <div className="flex flex-wrap items-baseline gap-3">
           <h2 className="display text-3xl font-black text-white sm:text-4xl">{t.reviewsTitle}</h2>
@@ -145,6 +145,7 @@ export function ReviewsSection({
                 benefit={t.ttSubmitReviewBenefit}
                 type="submit"
                 fullWidth
+                hideMobileInfo
                 align="center"
                 disabled={busy}
                 className="press rounded-full bg-[#E11D48] py-3.5 text-sm font-extrabold text-white shadow-lg shadow-rose-600/20 transition-colors hover:bg-[#BE123C] disabled:opacity-50"

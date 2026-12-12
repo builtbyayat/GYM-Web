@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
-import { buildDirectionsUrl, buildGeocodeCandidates, fetchRoadRoute, haversineDistanceKm, parseCoordinates } from "../maps";
+import {
+  buildDirectionsUrl,
+  buildGeocodeCandidates,
+  buildGoogleMapEmbedUrl,
+  fetchRoadRoute,
+  haversineDistanceKm,
+  parseCoordinates,
+} from "../maps";
 
 describe("maps utilities", () => {
   it("parses coordinates from raw pairs and Google Maps URLs", () => {
@@ -59,5 +66,30 @@ describe("maps utilities", () => {
         { lat: 12.9784, lng: 77.6408 }
       )
     ).toBe("https://www.google.com/maps/dir/?api=1&origin=12.9784,77.6408&destination=12.9756,77.6066");
+  });
+
+  it("builds Google Maps embed URLs preferring exact address over cached geocode, or explicit coordinates", () => {
+    const pinUrl = buildGoogleMapEmbedUrl({
+      address: "98/179 Nazir Bagh Becon Gunj Kanpur",
+      mapLink: "",
+      lat: 26.4892,
+      lng: 80.3174,
+    });
+    expect(pinUrl).toContain("https://maps.google.com/maps?q=98%2F179");
+    expect(pinUrl).toContain("t=m");
+    expect(pinUrl).toContain("output=embed");
+
+    const explicitRouteUrl = buildGoogleMapEmbedUrl(
+      {
+        address: "98/179 Nazir Bagh Becon Gunj Kanpur",
+        mapLink: "26.4699, 80.3319",
+      },
+      {
+        origin: { lat: 26.4499, lng: 80.3319 },
+      }
+    );
+    expect(explicitRouteUrl).toContain("saddr=");
+    expect(explicitRouteUrl).toContain("daddr=26.4699%2C80.3319");
+    expect(explicitRouteUrl).toContain("output=embed");
   });
 });

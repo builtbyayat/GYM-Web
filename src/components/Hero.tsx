@@ -48,7 +48,7 @@ export function Hero({
         <div className="pointer-events-none absolute -right-24 bottom-0 h-96 w-96 rounded-full bg-[#F59E0B]/10 blur-3xl" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#070709]/80 via-[#070709]/85 to-[#070709]" />
 
-        <div className="relative mx-auto grid max-w-7xl items-stretch gap-6 px-4 py-10 sm:py-16 lg:grid-cols-2 lg:gap-8 lg:py-20">
+        <div className="relative mx-auto grid max-w-7xl items-stretch gap-5 px-4 py-6 sm:py-16 lg:grid-cols-2 lg:gap-8 lg:py-20">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
@@ -70,7 +70,7 @@ export function Hero({
             transition={{ duration: 0.65, delay: 0.1, ease: EASE }}
             className="h-full"
           >
-            <div className="relative z-10 flex h-full flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121318] p-6 shadow-[0_25px_70px_rgba(0,0,0,0.8)] hover:z-20 focus-within:z-20 sm:p-7">
+            <div className="relative z-10 flex h-full flex-col justify-between rounded-2xl border border-zinc-800 bg-[#121318] p-5 shadow-[0_25px_70px_rgba(0,0,0,0.8)] hover:z-20 focus-within:z-20 sm:p-7">
               <div className="pointer-events-none absolute inset-x-0 top-0 h-0.5 rounded-t-2xl bg-gradient-to-r from-[#E11D48] via-[#F59E0B] to-[#E11D48]" />
 
               <div>
@@ -125,6 +125,7 @@ export function Hero({
                   purpose={t.ttHeroCardPurpose}
                   benefit={t.ttHeroCardBenefit}
                   fullWidth
+                  hideMobileInfo
                   align="right"
                   onClick={onOpenDrawer}
                   className="press flex items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-sm font-extrabold text-[#070709] shadow-md transition-colors hover:bg-zinc-200"
@@ -139,6 +140,7 @@ export function Hero({
                     purpose={t.ttBookTrialPurpose}
                     benefit={t.ttBookTrialBenefit}
                     align="left"
+                    hideMobileInfo
                     wrapperClassName="w-full"
                     href="#visit"
                     className="press flex flex-1 items-center justify-center whitespace-nowrap rounded-xl bg-[#E11D48] px-3 py-2.5 text-xs font-extrabold text-white transition-colors hover:bg-[#BE123C] sm:text-sm"
@@ -151,6 +153,7 @@ export function Hero({
                     purpose={t.ttExplorePurpose}
                     benefit={t.ttExploreBenefit}
                     align="right"
+                    hideMobileInfo
                     wrapperClassName="w-full"
                     href="#programs"
                     className="press flex flex-1 items-center justify-center whitespace-nowrap rounded-xl border border-zinc-700 bg-[#1A1C24] px-3 py-2.5 text-xs font-bold text-white transition-colors hover:border-zinc-500 sm:text-sm"

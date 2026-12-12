@@ -82,6 +82,8 @@ export function buildGeocodeCandidates(address: string): string[] {
   if (words.length >= 3) {
     candidates.push(`${words[0]} ${words[1]} ${words[words.length - 1]}`);
     candidates.push(words.slice(-3).join(" "));
+    candidates.push(`${words.slice(-3, -1).join("")} ${words[words.length - 1]}`);
+    candidates.push(`${words[0]}${words[1]} ${words[words.length - 1]}`);
   }
   if (words.length >= 2) {
     candidates.push(words.slice(-2).join(" "));
@@ -164,6 +166,8 @@ export async function geocodeAddress(
   for (const query of candidates) {
     const nom = await queryNominatim(query);
     if (nom) return nom;
+  }
+  for (const query of candidates) {
     const pho = await queryPhoton(query, bias);
     if (pho) return pho;
   }
@@ -203,6 +207,13 @@ export function haversineDistanceKm(a: Coordinates, b: Coordinates): number {
   return Math.round(dist * 10) / 10;
 }
 
+function estimateUrbanTravelMinutes(distanceKm: number, rawOsrmSeconds?: number): number {
+  const osrmMin = rawOsrmSeconds ? Math.max(1, Math.round(rawOsrmSeconds / 60)) : 0;
+  const speedKmH = distanceKm <= 15 ? 21 : 28;
+  const realisticCityMin = Math.max(1, Math.round((distanceKm / speedKmH) * 60));
+  return Math.max(osrmMin, realisticCityMin);
+}
+
 export async function fetchRoadRoute(from: Coordinates, to: Coordinates): Promise<RouteResult> {
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 4000);
@@ -224,7 +235,7 @@ export async function fetchRoadRoute(from: Coordinates, to: Coordinates): Promis
       if (route?.geometry?.coordinates?.length && typeof route.distance === "number") {
         const coords: [number, number][] = route.geometry.coordinates.map(([lng, lat]) => [lat, lng]);
         const distanceKm = Math.round((route.distance / 1000) * 10) / 10;
-        const durationMin = Math.max(1, Math.round((route.duration ?? 0) / 60));
+        const durationMin = estimateUrbanTravelMinutes(distanceKm, route.duration);
         return { coordinates: coords, distanceKm, durationMin, isEstimate: false };
       }
     }
@@ -235,7 +246,7 @@ export async function fetchRoadRoute(from: Coordinates, to: Coordinates): Promis
   }
 
   const distanceKm = haversineDistanceKm(from, to);
-  const durationMin = Math.max(1, Math.round((distanceKm / 26) * 60));
+  const durationMin = estimateUrbanTravelMinutes(distanceKm * 1.3);
   return {
     coordinates: [
       [from.lat, from.lng],
@@ -249,14 +260,26 @@ export async function fetchRoadRoute(from: Coordinates, to: Coordinates): Promis
 
 export function buildDirectionsUrl(
   settings: Pick<Settings, "address" | "mapLink" | "lat" | "lng">,
-  origin?: Coordinates | null
+  origin?: Coordinates | null,
+  originText?: string
 ): string | undefined {
   const gymCoords = resolveSettingsCoords(settings);
-  if (origin && gymCoords) {
-    return `https://www.google.com/maps/dir/?api=1&origin=${origin.lat},${origin.lng}&destination=${gymCoords.lat},${gymCoords.lng}`;
+  const addr = settings.address.trim();
+  const originParam = origin
+    ? `${origin.lat},${origin.lng}`
+    : originText?.trim()
+      ? encodeURIComponent(originText.trim())
+      : undefined;
+  const destParam = gymCoords
+    ? `${gymCoords.lat},${gymCoords.lng}`
+    : addr
+      ? encodeURIComponent(addr)
+      : undefined;
+
+  if (originParam && destParam) {
+    return `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=${destParam}`;
   }
 
-  const addr = settings.address.trim();
   if (addr) {
     return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
   }
@@ -270,4 +293,36 @@ export function buildDirectionsUrl(
   }
 
   return undefined;
+}
+
+const DEFAULT_EMBED_COORDS = "28.6317,77.2193";
+
+/** Builds a keyless interactive Google Maps embed URL centered on the gym or showing directions. */
+export function buildGoogleMapEmbedUrl(
+  settings: Pick<Settings, "address" | "mapLink" | "lat" | "lng">,
+  options?: {
+    origin?: Coordinates | null;
+    originText?: string;
+  }
+): string {
+  const explicitCoords =
+    parseCoordinates(settings.mapLink || "") || parseCoordinates(settings.address || "");
+  const addr = settings.address.trim();
+  const cachedCoords = resolveSettingsCoords(settings);
+  const destStr = explicitCoords
+    ? `${explicitCoords.lat},${explicitCoords.lng}`
+    : addr
+      ? addr
+      : cachedCoords
+        ? `${cachedCoords.lat},${cachedCoords.lng}`
+        : DEFAULT_EMBED_COORDS;
+  const originStr = options?.origin
+    ? `${options.origin.lat},${options.origin.lng}`
+    : options?.originText?.trim();
+
+  if (originStr) {
+    return `https://maps.google.com/maps?saddr=${encodeURIComponent(originStr)}&daddr=${encodeURIComponent(destStr)}&t=m&hl=en&output=embed`;
+  }
+
+  return `https://maps.google.com/maps?q=${encodeURIComponent(destStr)}&t=m&z=16&hl=en&ie=UTF8&iwloc=B&output=embed`;
 }

@@ -208,4 +208,34 @@ describe("Gym+Premium App", () => {
       expect(activeTooltips[0]).toHaveTextContent("Details validate karke lead save karta hai");
     });
   });
+
+  it("formats clean EN and Hinglish WhatsApp enquiry messages without clunky placeholders", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const visitSection = document.getElementById("visit")!;
+    await user.type(within(visitSection).getByLabelText("Name"), "SKYNT");
+    await user.type(within(visitSection).getByLabelText("Phone"), "+916306882476");
+    await user.selectOptions(within(visitSection).getByLabelText("Goal"), "general");
+    await user.click(within(visitSection).getByRole("button", { name: "Send Enquiry" }));
+
+    await waitFor(() => {
+      expect(visitSection).toHaveTextContent("Hello GYM Team,");
+      expect(visitSection).toHaveTextContent("I would like to enquire about joining your gym.");
+      expect(visitSection).toHaveTextContent("*Name:* SKYNT");
+      expect(visitSection).toHaveTextContent("*Phone:* +916306882476");
+      expect(visitSection).toHaveTextContent("*Fitness Goal:* General Fitness");
+    });
+    expect(visitSection).not.toHaveTextContent("General enquiry");
+    expect(visitSection).not.toHaveTextContent("Preferred time: —");
+
+    await user.click(screen.getByRole("button", { name: "Toggle language" }));
+
+    await waitFor(() => {
+      expect(visitSection).toHaveTextContent("Mujhe aapke gym join karne ke baare me jaankari chahiye.");
+      expect(visitSection).toHaveTextContent("*Naam:* SKYNT");
+      expect(visitSection).toHaveTextContent("*Goal:* General Fitness");
+    });
+    expect(visitSection).not.toHaveTextContent("Preferred Time:");
+  });
 });

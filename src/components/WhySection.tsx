@@ -21,7 +21,7 @@ export function WhySection({ lang, t, brandName }: WhySectionProps) {
   const heading = lang === "hi" ? `${brandName} ${t.whyTitle}` : `${t.whyTitle} ${brandName}`;
 
   return (
-    <section id="why" className="border-y border-zinc-800 bg-[#0D0E12] py-20 sm:py-28">
+    <section id="why" className="border-y border-zinc-800 bg-[#0D0E12] py-12 sm:py-24">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 lg:grid-cols-2">
         <motion.div
           initial={{ opacity: 0, x: -24 }}

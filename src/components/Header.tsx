@@ -67,12 +67,12 @@ export function Header({
         style={{ top: "var(--safe-area-inset-top)" }}
         className="sticky z-40 border-b border-zinc-800 bg-[#070709]/95 text-white backdrop-blur-xl"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-3 sm:px-4">
-          <a href="#home" className="flex min-w-0 items-center gap-2.5" aria-label={`${brandName} home`}>
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#E11D48] font-display text-base font-black leading-none text-white shadow-lg shadow-rose-600/25 sm:h-10 sm:w-10 sm:text-lg">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 px-2.5 py-2.5 sm:gap-3 sm:px-4 sm:py-3">
+          <a href="#home" className="flex min-w-0 items-center gap-1.5 sm:gap-2" aria-label={`${brandName} home`}>
+            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-[#E11D48] font-display text-xs font-black leading-none text-white shadow-lg shadow-rose-600/25 sm:h-10 sm:w-10 sm:rounded-xl sm:text-lg">
               {brandName.charAt(0).toUpperCase()}
             </span>
-            <span className="truncate font-display text-base font-extrabold tracking-wide text-white">
+            <span className="truncate font-display text-[13px] font-extrabold tracking-tight text-white sm:text-base sm:tracking-wide">
               {brandName}
             </span>
           </a>
@@ -88,7 +88,7 @@ export function Header({
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
             <InteractiveActionButton
               lang={lang}
               purpose={t.ttLangPurpose}
@@ -98,17 +98,17 @@ export function Header({
               hideMobileInfo
               onClick={onToggleLang}
               ariaLabel="Toggle language"
-              className="flex items-center rounded-full border border-zinc-700 bg-[#121318] p-0.5 text-[11px] font-bold text-zinc-200 transition-colors hover:border-zinc-500 sm:p-1 sm:text-xs"
+              className="flex items-center rounded-full border border-zinc-700 bg-[#121318] p-0.5 text-[10px] font-bold text-zinc-200 transition-colors hover:border-zinc-500 sm:p-1 sm:text-xs"
             >
               <span
-                className={`rounded-full px-2 py-1 transition-all sm:px-2.5 ${
+                className={`rounded-full px-1.5 py-0.5 transition-all sm:px-2.5 sm:py-1 ${
                   lang === "en" ? "bg-[#E11D48] text-white shadow-sm" : "text-zinc-300"
                 }`}
               >
                 EN
               </span>
               <span
-                className={`rounded-full px-2 py-1 transition-all sm:px-2.5 ${
+                className={`rounded-full px-1.5 py-0.5 transition-all sm:px-2.5 sm:py-1 ${
                   lang === "hi" ? "bg-[#E11D48] text-white shadow-sm" : "text-zinc-300"
                 }`}
               >
@@ -124,7 +124,7 @@ export function Header({
               align="right"
               hideMobileInfo
               onClick={onOpenDrawer}
-              className="press relative rounded-full bg-white px-3 py-1.5 text-xs font-extrabold text-[#070709] shadow-md transition-colors hover:bg-zinc-200 sm:px-4 sm:py-2 sm:text-sm"
+              className="press relative rounded-full bg-white px-2 py-1 text-[10px] font-extrabold text-[#070709] shadow-md transition-colors hover:bg-zinc-200 sm:px-4 sm:py-2 sm:text-sm"
             >
               {t.enquiry}
               {selectedCount > 0 && (
@@ -160,9 +160,9 @@ export function Header({
               hideMobileInfo
               onClick={onOpenSettings}
               ariaLabel={t.settingsTitle}
-              className="grid h-9 w-9 place-items-center rounded-xl border border-zinc-700 bg-[#121318] text-zinc-200 transition-colors hover:border-[#E11D48] hover:text-white"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-zinc-700 bg-[#121318] text-zinc-200 transition-colors hover:border-[#E11D48] hover:text-white sm:h-9 sm:w-9 sm:rounded-xl"
             >
-              <Settings className="h-4 w-4" aria-hidden="true" />
+              <Settings className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
             </InteractiveActionButton>
 
             <InteractiveActionButton
@@ -177,9 +177,9 @@ export function Header({
               ariaExpanded={mobileMenu}
               ariaControls="mobile-nav"
               ariaLabel={mobileMenu ? t.close : t.menu}
-              className="grid h-9 w-9 place-items-center rounded-xl border border-zinc-700 bg-[#121318] text-white transition-colors hover:border-[#E11D48]"
+              className="grid h-7 w-7 place-items-center rounded-lg border border-zinc-700 bg-[#121318] text-white transition-colors hover:border-[#E11D48] sm:h-9 sm:w-9 sm:rounded-xl"
             >
-              <span className="relative flex h-4 w-5 flex-col items-center justify-center">
+              <span className="relative flex h-3.5 w-4 flex-col items-center justify-center sm:h-4 sm:w-5">
                 <motion.span
                   animate={mobileMenu ? { rotate: 45, y: 0 } : { rotate: 0, y: -5 }}
                   transition={{ duration: 0.22 }}
